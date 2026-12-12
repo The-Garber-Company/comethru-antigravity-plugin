@@ -1,6 +1,6 @@
 ---
 name: comethru-events
-description: Run a comethru workspace through the comethru MCP server. Use when the person asks to create, edit, review or publish an event, check registrations, ticket sales, goals and pacing, look up or manage guests, guest contact details, parties and contacts, send email, SMS or Dynamic Email campaigns, run conferences (abstracts, speakers, hotel room blocks, badges, sponsors), work the door, manage venues, tables, promoters, discount codes or team members, or schedule sales reports in comethru.
+description: Run a comethru workspace through the comethru MCP server. Use when the person asks to create, edit, review or publish an event, check registrations, ticket sales, goals and pacing, look up or manage guests, guest contact details, parties and contacts, send email, SMS or Dynamic Email campaigns, run conferences (abstracts, speakers, hotel room blocks, badges, sponsors), work the door, manage venues, tables, promoters, discount codes or team members, or schedule sales reports in comethru. Don't use for general calendar scheduling, non-comethru ticketing platforms, or editing local event-app source code.
 ---
 
 # Working with comethru
@@ -28,12 +28,16 @@ here stores a password or key.
    changes (creating or copying an event with registration closed, draft
    edits, upload links, new venues, promoters, discount codes, fonts, audience
    segments, retargeting drafts and guest notes) with `apply_changes`, several
-   steps in one call. Everything else goes through `prepare_action` and then
-   `execute_action`. Antigravity shows its own confirmation for
-   `execute_action`; that is the approval, so do not ask again in chat for
-   something the person already asked for.
+   steps in one call. Everything else (publishing an event, sending
+   email/SMS/Dynamic Email campaigns, guest contact or party changes, refunds,
+   payment/upgrade requests, deletion, and access or scheduled-report changes)
+   goes through `prepare_action` first. Present the concrete action summary
+   returned by `prepare_action` in chat (target event/workspace, recipients or
+   audience count, message content or financial amount) and wait for explicit
+   user confirmation before calling `execute_action`.
 4. New events start with registration closed. Publishing, guest messages and
-   anything that moves money ask for confirmation first.
+   anything that moves money always require explicit user confirmation in chat
+   before calling `execute_action`.
 5. If a result is uncertain (a timeout, a dropped connection), read the current
    state before trying again, and reuse the same review token or request id.
 

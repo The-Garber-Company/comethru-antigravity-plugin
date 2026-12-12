@@ -54,3 +54,11 @@ connection at any time from **Connectors** in the comethru dashboard.
 - Email: support@comethru.events
 - Privacy: https://www.comethru.events/privacy-policy/
 - Terms: https://www.comethru.events/terms-of-service/
+
+## License
+
+The plugin manifest, MCP configuration, and skill files in this repository are
+licensed under the [MIT License](LICENSE). The hosted comethru service and
+platform remain proprietary to The Garber Company LLC. The comethru name and
+logo belong to The Garber Company LLC; their inclusion identifies this
+integration and does not grant a separate trademark license.
